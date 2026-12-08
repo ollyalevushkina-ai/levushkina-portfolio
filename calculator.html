@@ -305,9 +305,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   // ---------------- PACKAGES: edit here ----------------
   // q = quantities that the package fills in; ex = example work shown for it
   var PACKS = [
-    { id:'teaser',  q:{sec:30, char:1, music:1},            ex:'teaser',
-      en:['Teaser','30 sec','A short announcement of a project or a hero'],
-      ru:['Тизер','30 сек','Короткий анонс проекта или героя'] },
+    { id:'teaser',  q:{sec:20, char:1, music:1},            ex:'teaser',
+      en:['Teaser','20 sec','A short announcement of a project or a hero'],
+      ru:['Тизер','20 сек','Короткий анонс проекта или героя'] },
     { id:'ad',      q:{sec:30, char:1, script:1, music:1},  ex:'ad',
       en:['Commercial','30 sec','A video for a brand or a product'],
       ru:['Рекламный ролик','30 сек','Ролик для бренда или продукта'] },
@@ -329,6 +329,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     clip:    { url:'https://youtu.be/arLwc1Qvue4', img:'assets/img/musicvideo.jpg', title:'Just a peaceful bus ride', en:'Animated music video', ru:'Анимационный музыкальный клип' }
   };
   function workForLength(sec) {
+    if (sec <= 25) return 'teaser';
     if (sec <= 40) return 'ad';
     if (sec <= 100) return 'clip';
     return 'episode';
