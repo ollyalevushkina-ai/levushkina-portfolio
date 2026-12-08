@@ -84,7 +84,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .check input:focus-visible + .box{outline:3px solid var(--blue);outline-offset:3px}
 .check__title{display:block;font-weight:600;font-size:16px}
 .check__sub{display:block;font-size:13px;opacity:.85;margin-top:4px}
-.panel .check:first-of-type{margin-top:0}
+.panel .check{margin-top:12px}
+.panel .hint + .check{margin-top:0}
 
 /* estimate */
 .estimate{position:sticky;top:20px;background:var(--white);color:var(--red);padding:clamp(22px,3vw,32px)}
@@ -142,15 +143,16 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
         <p class="hint" data-i18n="servicesHint">Set the quantity — the total recalculates on the right.</p>
         <div class="rows-head label"><span data-i18n="colService">Service</span><span data-i18n="colQty">Qty</span><span data-i18n="colSum">Amount</span></div>
         <div id="rows"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="terms-title">
+        <h2 id="terms-title" data-i18n="terms">Additional charges</h2>
+        <p class="hint" data-i18n="termsHint">Applied on top of the total cost of services.</p>
         <label class="check">
           <input type="checkbox" id="cinema18">
           <span class="box" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#750608" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
           <span><span class="check__title" data-i18n="c18">18+ scenes</span><span class="check__sub" data-i18n="c18sub">If the video includes 18+ scenes: +30% to the total cost</span></span>
         </label>
-      </section>
-
-      <section class="panel" aria-labelledby="terms-title">
-        <h2 id="terms-title" data-i18n="terms">Timing</h2>
         <label class="check">
           <input type="checkbox" id="rush">
           <span class="box" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#750608" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
@@ -211,7 +213,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       services:'Services', servicesHint:'Set the quantity — the total recalculates on the right.',
       colService:'Service', colQty:'Qty', colSum:'Amount',
       c18:'18+ scenes', c18sub:'If the video includes 18+ scenes: +30% to the total cost',
-      terms:'Timing', rush:'Rush production', rushSub:'+35% to the total cost, faster turnaround',
+      terms:'Additional charges', termsHint:'Applied on top of the total cost of services.', rush:'Rush production', rushSub:'+35% to the total cost, faster turnaround',
       estimate:'ESTIMATE', timeline:'Timeline', subtotal:'Subtotal', adultFee:'18+ scenes (+30%)', rushFee:'Rush production (+35%)', total:'Total',
       prepay:'Prepayment 50%', rest:'On delivery',
       daysStd:'10 days from contract signing', daysRush:'under 10 days — by agreement',
@@ -225,7 +227,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       services:'Услуги', servicesHint:'Укажите количество — стоимость пересчитается справа.',
       colService:'Услуга', colQty:'Кол-во', colSum:'Сумма',
       c18:'Сцены 18+', c18sub:'Если в видео планируются сцены 18+: +30% ко всей стоимости',
-      terms:'Сроки', rush:'Ускоренное производство', rushSub:'+35% ко всей стоимости, сдача быстрее стандартного срока',
+      terms:'Дополнительно', termsHint:'Наценки добавляются ко всей стоимости услуг.', rush:'Ускоренное производство', rushSub:'+35% ко всей стоимости, сдача быстрее стандартного срока',
       estimate:'СМЕТА', timeline:'Срок изготовления', subtotal:'Подытог', adultFee:'Сцены 18+ (+30%)', rushFee:'Ускоренное производство (+35%)', total:'Итого',
       prepay:'Предоплата 50%', rest:'Остаток при сдаче',
       daysStd:'10 дней с момента подписания договора', daysRush:'меньше 10 дней — по договорённости',
