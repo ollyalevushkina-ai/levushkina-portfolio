@@ -323,12 +323,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   var WORKS = {
     sketch:  { url:'https://youtu.be/Eg7Pe8bglNU', img:'assets/img/middleearth.jpg', title:'Middle-earth Episode Sketch', en:'AI episode sketch', ru:'Эскиз AI-эпизода' },
     ad:      { url:'https://youtu.be/EbQj43BY_Sw', img:'assets/img/guy.jpg', title:'Guy Ritchie-style commercial', en:'Commercial', ru:'Реклама' },
-    episode: { url:'https://www.youtube.com/watch?v=5Jd4iqz0XPE', img:'assets/img/herald.jpg', title:'The Herald', en:'AI Series · The Marauders Untold', ru:'AI-сериал · The Marauders Untold' }
-    // clip: { url:'…', img:'assets/img/….jpg', title:'…', en:'Music video', ru:'Музыкальный клип' }  ← add when the music video is ready
+    episode: { url:'https://www.youtube.com/watch?v=5Jd4iqz0XPE', img:'assets/img/herald.jpg', title:'The Herald', en:'AI Series · The Marauders Untold', ru:'AI-сериал · The Marauders Untold' },
+    clip:    { url:'https://youtu.be/arLwc1Qvue4', img:'assets/img/musicvideo.jpg', title:'Just a peaceful bus ride', en:'Animated music video', ru:'Анимационный музыкальный клип' }
   };
   function workForLength(sec) {
     if (sec <= 40) return 'ad';
-    if (sec <= 100) return 'sketch';
+    if (sec <= 100) return 'clip';
     return 'episode';
   }
 
