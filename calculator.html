@@ -305,7 +305,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   // ---------------- PACKAGES: edit here ----------------
   // q = quantities that the package fills in; ex = example work shown for it
   var PACKS = [
-    { id:'teaser',  q:{sec:30, char:1, music:1},            ex:'sketch',
+    { id:'teaser',  q:{sec:30, char:1, music:1},            ex:'teaser',
       en:['Teaser','30 sec','A short announcement of a project or a hero'],
       ru:['Тизер','30 сек','Короткий анонс проекта или героя'] },
     { id:'ad',      q:{sec:30, char:1, script:1, music:1},  ex:'ad',
@@ -314,17 +314,18 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     { id:'clip',    q:{sec:60, char:1, script:1},           ex:'clip',
       en:['Music video','60 sec','Visuals for the artist’s track'],
       ru:['Музыкальный клип','60 сек','Видеоряд под трек артиста'] },
-    { id:'episode', q:{sec:180, char:3, script:1, music:1}, ex:'episode',
-      en:['Series episode','3 min','A full episode with its own script'],
-      ru:['Эпизод сериала','3 мин','Полноценная серия со своим сценарием'] }
+    { id:'episode', q:{sec:120, char:3, script:1, music:1}, ex:'episode',
+      en:['Series episode','2 min','A full episode with its own script'],
+      ru:['Эпизод сериала','2 мин','Полноценная серия со своим сценарием'] }
   ];
 
   // ---------------- EXAMPLE WORKS ----------------
   // Shown next to the services. A package picks its own; otherwise the length decides.
   var WORKS = {
+    teaser:  { url:'https://youtube.com/shorts/AuRu9iFCmYA', img:'assets/img/teaser.jpg', title:{en:'Series episode teaser', ru:'Тизер к эпизоду сериала'}, en:'Teaser · The Marauders Untold', ru:'Тизер · The Marauders Untold' },
     sketch:  { url:'https://youtu.be/Eg7Pe8bglNU', img:'assets/img/middleearth.jpg', title:'Middle-earth Episode Sketch', en:'AI episode sketch', ru:'Эскиз AI-эпизода' },
     ad:      { url:'https://youtu.be/EbQj43BY_Sw', img:'assets/img/guy.jpg', title:'Guy Ritchie-style commercial', en:'Commercial', ru:'Реклама' },
-    episode: { url:'https://www.youtube.com/watch?v=5Jd4iqz0XPE', img:'assets/img/herald.jpg', title:'The Herald', en:'AI Series · The Marauders Untold', ru:'AI-сериал · The Marauders Untold' },
+    episode: { url:'https://youtu.be/ZrcSrJoXppA', img:'assets/img/firstlove.jpg', title:'First Love', en:'AI Series · The Marauders Untold', ru:'AI-сериал · The Marauders Untold' },
     clip:    { url:'https://youtu.be/arLwc1Qvue4', img:'assets/img/musicvideo.jpg', title:'Just a peaceful bus ride', en:'Animated music video', ru:'Анимационный музыкальный клип' }
   };
   function workForLength(sec) {
@@ -513,7 +514,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     a.hidden = false;
     a.href = w.url;
     document.getElementById('exImg').src = w.img;
-    document.getElementById('exTitle').textContent = w.title;
+    document.getElementById('exTitle').textContent = typeof w.title === 'object' ? w.title[lang] : w.title;
     document.getElementById('exMeta').textContent = w[lang];
   }
 
