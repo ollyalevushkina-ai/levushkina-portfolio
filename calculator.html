@@ -187,15 +187,20 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 <script>
 (function () {
   // ---- PRICES: edit here ----
+  // rub = price on the Russian version, usd = price on the English version.
+  // USD prices: rubles ÷ 83.25 (Bank of Russia rate on 8 Dec 2026), rounded.
+  // ruOnly: shown only on the Russian version.
   var SERVICES = [
-    { id:'sec',    price:250,   def:60, max:3600, en:['Video length','per second'],                    ru:['Длительность видео','за секунду'] },
-    { id:'char',   price:5000,  def:0,  max:50,   en:['Original character design','per character'],  ru:['Создание своего персонажа','за персонажа'] },
-    { id:'script', price:10000, def:0,  max:50,   en:['Script development','per episode'],             ru:['Разработка сценария','за серию'] },
-    { id:'photo',  price:30000, def:0,  max:20,   en:['AI photoshoot (20 photos)','per package'],      ru:['Фотосессия (20 фото)','за пакет'] },
-    { id:'dub',    price:2500,  def:0,  max:50,   en:['Russian dubbing','per character'],              ru:['Дубляж на русский','за персонажа'] },
-    { id:'music',  price:2500,  def:0,  max:50,   en:['Music (track + mixing)','per track'],           ru:['Музыка (трек + сведение)','за трек'] },
-    { id:'rounds', price:5000,  def:0,  max:20,   en:['Extra round of revisions','per round · first round is free'], ru:['Доп. раунд правок','за раунд · первый раунд бесплатный'] }
+    { id:'sec',    rub:250,   usd:3,   def:60, max:3600, en:['Video length','per second'],                    ru:['Длительность видео','за секунду'] },
+    { id:'char',   rub:5000,  usd:60,  def:0,  max:50,   en:['Original character design','per character'],  ru:['Создание своего персонажа','за персонажа'] },
+    { id:'script', rub:10000, usd:120, def:0,  max:50,   en:['Script development','per episode'],             ru:['Разработка сценария','за серию'] },
+    { id:'photo',  rub:30000, usd:360, def:0,  max:20,   en:['AI photoshoot (20 photos)','per package'],      ru:['Фотосессия (20 фото)','за пакет'] },
+    { id:'dub',    rub:2500,  usd:30,  def:0,  max:50,   ruOnly:true, en:['Russian dubbing','per character'], ru:['Дубляж на русский','за персонажа'] },
+    { id:'music',  rub:2500,  usd:30,  def:0,  max:50,   en:['Music (track + mixing)','per track'],           ru:['Музыка (трек + сведение)','за трек'] },
+    { id:'rounds', rub:5000,  usd:60,  def:0,  max:20,   en:['Extra round of revisions','per round · first round is free'], ru:['Доп. раунд правок','за раунд · первый раунд бесплатный'] }
   ];
+  function visible() { return SERVICES.filter(function (s) { return !(s.ruOnly && lang === 'en'); }); }
+  function price(s) { return lang === 'en' ? s.usd : s.rub; }
   var ADULT = 0.30;   // 18+ scenes: +30% to the whole cost
   var RUSH = 0.35;    // rush production: +35% to the whole cost
   var DAYS = 10;      // standard timeline, from the day the contract is signed
@@ -238,11 +243,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   var rush = document.getElementById('rush');
   var c18 = document.getElementById('cinema18');
 
-  function rub(n) { return '₽' + Math.round(n).toLocaleString('ru-RU').replace(/ | /g, ' '); }
+  function rub(n) {
+    if (lang === 'en') return '$' + Math.round(n).toLocaleString('en-US');
+    return '₽' + Math.round(n).toLocaleString('ru-RU').replace(/ | /g, ' ');
+  }
 
   function buildRows() {
     rows.innerHTML = '';
-    SERVICES.forEach(function (s) {
+    visible().forEach(function (s) {
       var row = document.createElement('div');
       row.className = 'row';
       row.innerHTML =
@@ -252,7 +260,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
         '<div class="row__sum"></div>';
       var t = s[lang];
       row.querySelector('.row__name').textContent = t[0];
-      row.querySelector('.row__price').textContent = rub(s.price) + ' / ' + t[1];
+      row.querySelector('.row__price').textContent = rub(price(s)) + ' / ' + t[1];
       var input = row.querySelector('input');
       input.value = qty[s.id];
       input.max = s.max;
@@ -289,7 +297,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     var subtotal = 0;
     Array.prototype.forEach.call(rows.children, function (row) {
       var s = SERVICES.filter(function (x) { return x.id === row._id; })[0];
-      var sum = s.price * qty[s.id];
+      var sum = price(s) * qty[s.id];
       subtotal += sum;
       row._sum.textContent = rub(sum);
       row._sum.classList.toggle('zero', sum === 0);
@@ -314,8 +322,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
   function summary(subtotal, adultFee, fee, total, d) {
     var t = T[lang], out = [];
-    SERVICES.forEach(function (s) {
-      if (qty[s.id] > 0) out.push('• ' + s[lang][0] + ': ' + qty[s.id] + ' × ' + rub(s.price) + ' = ' + rub(s.price * qty[s.id]));
+    visible().forEach(function (s) {
+      if (qty[s.id] > 0) out.push('• ' + s[lang][0] + ': ' + qty[s.id] + ' × ' + rub(price(s)) + ' = ' + rub(price(s) * qty[s.id]));
     });
     out.push(t.subtotal + ': ' + rub(subtotal));
     if (c18.checked) out.push('• ' + t.adultFee + ': ' + rub(adultFee));
