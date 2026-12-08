@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project calculator — LÖVUSHKINA OLYA</title>
-<meta name="description" content="Estimate the cost and timeline of an AI film, series episode or music video with Olya Lövushkina.">
+<meta name="description" content="Estimate the cost and timeline of an AI film, series episode, commercial or music video with Olya Lövushkina.">
 <meta name="theme-color" content="#750608">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,9 +47,36 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .intro h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(38px,10vw,140px);line-height:.92;overflow-wrap:break-word}
 .intro p{margin:0;max-width:640px;font-size:18px;line-height:1.5}
 
+/* packages */
+.packs{padding-bottom:40px;display:flex;flex-direction:column;gap:16px}
+.packs__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1080px){.packs__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.packs__grid{grid-template-columns:minmax(0,1fr)}}
+.pack{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:20px 22px;min-height:150px;border:1px solid var(--white);background:transparent;color:var(--white);font:inherit;cursor:pointer;transition:background .2s,color .2s}
+.pack:hover{background:rgba(255,255,255,.1)}
+.pack[aria-pressed="true"]{background:var(--white);color:var(--red)}
+.pack__dur{font-family:var(--label);font-weight:500;letter-spacing:.16em;font-size:12px;text-transform:uppercase;color:var(--blue)}
+.pack[aria-pressed="true"] .pack__dur{color:var(--red)}
+.pack__name{font-family:var(--label);font-weight:700;font-size:22px;letter-spacing:.04em;text-transform:uppercase;line-height:1.1}
+.pack__sub{font-size:14px;line-height:1.4;opacity:.9}
+.pack__price{margin-top:auto;font-family:var(--label);font-weight:700;font-size:18px;letter-spacing:.03em}
+
 /* layout */
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:start;padding-bottom:100px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:start;padding-bottom:80px}
 @media (max-width:980px){.layout{grid-template-columns:minmax(0,1fr)}}
+
+/* example work */
+.example{display:flex;gap:20px;align-items:center;margin-bottom:24px;padding:16px;border:1px solid var(--white);text-decoration:none;background:rgba(0,0,0,.18)}
+.example:hover{background:rgba(255,255,255,.08)}
+.example[hidden]{display:none}
+.example__img{flex:0 0 200px;aspect-ratio:16/10;overflow:hidden}
+.example__img img{width:100%;height:100%;object-fit:cover;display:block}
+.example__text{display:flex;flex-direction:column;gap:6px;min-width:0}
+.example__label{color:var(--blue)}
+.example__title{font-family:var(--label);font-weight:700;font-size:22px;letter-spacing:.04em;text-transform:uppercase;line-height:1.1}
+.example__meta{font-size:14px;opacity:.9}
+.example__cta{font-family:var(--label);font-weight:500;letter-spacing:.14em;font-size:13px;text-transform:uppercase;margin-top:4px}
+@media (max-width:620px){.example{flex-direction:column;align-items:stretch}.example__img{flex:none}}
 
 .panel{border:1px solid var(--white);padding:clamp(20px,3vw,36px)}
 .panel + .panel{margin-top:24px}
@@ -69,13 +96,23 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   .row__info{grid-area:name}.stepper{grid-area:qty}.row__sum{grid-area:sum}
 }
 
+/* duration slider row */
+.row--slider{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name sum" "slider slider";row-gap:14px}
+.row--slider .row__info{grid-area:name}.row--slider .row__sum{grid-area:sum}
+.slider{grid-area:slider;display:flex;align-items:center;gap:18px}
+.slider__val{flex:0 0 auto;min-width:64px;padding:8px 12px;border:1px solid var(--white);border-radius:40px;text-align:center;font-family:var(--label);font-weight:700;font-size:18px;letter-spacing:.04em}
+.slider input{flex:1;-webkit-appearance:none;appearance:none;height:6px;border-radius:6px;background:linear-gradient(to right,var(--white) var(--p,10%),rgba(255,255,255,.25) var(--p,10%));cursor:pointer}
+.slider input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--white);border:4px solid var(--blue);cursor:grab}
+.slider input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--white);border:4px solid var(--blue);cursor:grab}
+.slider__ticks{grid-area:auto;display:flex;justify-content:space-between;font-size:12px;opacity:.7;margin-top:-6px;grid-column:1/-1}
+
 .stepper{display:flex;align-items:center;justify-content:center;border:1px solid var(--white);border-radius:40px;height:44px;width:150px}
 .stepper button{width:44px;height:42px;border:0;background:transparent;color:var(--white);font-size:22px;line-height:1;cursor:pointer;border-radius:40px}
 .stepper button:hover{background:rgba(255,255,255,.14)}
 .stepper input{width:58px;height:42px;border:0;background:transparent;color:var(--white);text-align:center;font-family:var(--label);font-weight:700;font-size:18px;-moz-appearance:textfield;appearance:textfield}
 .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 
-.check{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;margin-top:20px;background:rgba(0,0,0,.18);border:1px solid var(--line);cursor:pointer}
+.check{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;background:rgba(0,0,0,.18);border:1px solid var(--line);cursor:pointer}
 .check input{position:absolute;opacity:0;pointer-events:none}
 .box{flex-shrink:0;width:26px;height:26px;border:2px solid var(--white);display:flex;align-items:center;justify-content:center;margin-top:1px}
 .box svg{opacity:0}
@@ -103,8 +140,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .split small{display:block;font-family:var(--label);letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:500}
 .split b{display:block;margin-top:4px;font-family:var(--label);font-weight:700;font-size:20px}
 .note{font-size:13px;line-height:1.45;margin:14px 0 0;opacity:.85}
-.note--18{background:var(--red);color:var(--white);padding:10px 12px;opacity:1;display:none}
-.note--18.show{display:block}
 .actions{display:flex;flex-direction:column;gap:10px;margin-top:20px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 20px;border-radius:48px;border:2px solid var(--red);background:transparent;color:var(--red);text-decoration:none;font-family:var(--label);font-weight:700;letter-spacing:.12em;font-size:14px;text-transform:uppercase;cursor:pointer}
 .btn--solid{background:var(--red);color:var(--white)}
@@ -112,7 +147,40 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .copied{font-size:13px;text-align:center;min-height:18px}
 .reset{background:none;border:0;color:var(--red);text-decoration:underline;font-size:13px;cursor:pointer;margin-top:6px;align-self:center;min-height:32px}
 
+/* production stages */
+.stages{padding-bottom:100px;display:flex;flex-direction:column;gap:28px}
+.stages h2{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(40px,6vw,88px);line-height:1}
+.stages__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--white)}
+.stage{position:relative;padding:22px 20px 0 0;display:flex;flex-direction:column;gap:8px}
+.stage::before{content:"";position:absolute;top:-7px;left:0;width:13px;height:13px;border-radius:50%;background:var(--white)}
+.stage__num{font-family:var(--display);font-size:44px;line-height:1;color:var(--blue)}
+.stage__name{font-family:var(--label);font-weight:700;font-size:20px;letter-spacing:.04em;text-transform:uppercase;line-height:1.15}
+.stage__sub{font-size:14px;line-height:1.45;opacity:.9}
+.stage__pay{align-self:flex-start;margin-top:6px;padding:6px 12px;background:var(--blue);color:var(--red);border-radius:40px;font-family:var(--label);font-weight:700;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
+@media (max-width:900px){
+  .stages__list{grid-template-columns:minmax(0,1fr);border-top:0;border-left:1px solid var(--white);margin-left:6px}
+  .stage{padding:0 0 26px 26px}
+  .stage::before{top:6px;left:-7px}
+}
+
 .footer{border-top:1px solid var(--line);padding:24px var(--pad);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:13px}
+
+/* printable estimate (PDF) */
+.print{display:none}
+@media print{
+  @page{margin:18mm}
+  body{background:#fff;color:#750608}
+  body > *:not(.print){display:none!important}
+  .print{display:block;font-family:var(--body);color:#750608}
+  .print__head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid #750608;padding-bottom:10px;margin-bottom:18px}
+  .print__logo{font-family:var(--display);font-size:28px}
+  .print h1{font-family:var(--display);font-weight:400;font-size:40px;margin:0 0 4px}
+  .print table{width:100%;border-collapse:collapse;font-size:12pt}
+  .print td{padding:8px 0;border-bottom:1px solid rgba(117,6,8,.25)}
+  .print td:last-child{text-align:right;white-space:nowrap}
+  .print .p-total td{font-weight:700;font-size:15pt;border-bottom:2px solid #750608}
+  .print__foot{margin-top:18px;font-size:10.5pt;line-height:1.5}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -133,11 +201,26 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   <section class="intro">
     <span class="label" data-i18n="kicker">Project calculator</span>
     <h1 data-i18n="title">ESTIMATE YOUR FILM</h1>
-    <p data-i18n="lead">Choose what your project needs — the estimate updates instantly. Send it to me and we’ll discuss the details.</p>
+    <p data-i18n="lead">Pick a ready-made package or build your own — the estimate updates instantly. Send it to me and we’ll discuss the details.</p>
+  </section>
+
+  <section class="packs" aria-labelledby="packs-title">
+    <span class="label" id="packs-title" data-i18n="packsTitle">Start with a package</span>
+    <div class="packs__grid" id="packs"></div>
   </section>
 
   <div class="layout">
     <div>
+      <a class="example" id="example" href="#" target="_blank" rel="noopener" hidden>
+        <span class="example__img"><img id="exImg" src="" alt=""></span>
+        <span class="example__text">
+          <span class="label example__label" data-i18n="exLabel">A similar work from my portfolio</span>
+          <span class="example__title" id="exTitle"></span>
+          <span class="example__meta" id="exMeta"></span>
+          <span class="example__cta"><span data-i18n="exCta">Watch</span> →</span>
+        </span>
+      </a>
+
       <section class="panel" aria-labelledby="services-title">
         <h2 id="services-title" data-i18n="services">Services</h2>
         <p class="hint" data-i18n="servicesHint">Set the quantity — the total recalculates on the right.</p>
@@ -172,171 +255,337 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
         <div><small data-i18n="prepay">Prepayment 50%</small><b id="prepay">—</b></div>
         <div><small data-i18n="rest">On delivery</small><b id="rest">—</b></div>
       </div>
-      <p class="note" data-i18n="noteRounds">Two rounds of revisions are included. This is a preliminary estimate; the final price is confirmed after we discuss the project.</p>
+      <p class="note" data-i18n="noteRounds">The first round of revisions is free. This is a preliminary estimate; the final price is confirmed after we discuss the project.</p>
       <div class="actions">
         <a class="btn btn--solid" id="tg" href="https://t.me/LevushkinaOlga" target="_blank" rel="noopener" data-i18n="sendTg">Discuss in Telegram</a>
         <a class="btn" id="mail" href="mailto:ollya.levushkina@gmail.com" data-i18n="sendMail">Send by email</a>
+        <button class="btn" type="button" id="pdf" data-i18n="pdf">Download PDF</button>
         <button class="btn" type="button" id="copy" data-i18n="copy">Copy estimate</button>
         <div class="copied" id="copied" role="status"></div>
         <button class="reset" type="button" id="reset" data-i18n="reset">Reset</button>
       </div>
     </aside>
   </div>
+
+  <section class="stages" aria-labelledby="stages-title">
+    <h2 id="stages-title" data-i18n="stagesTitle">HOW WE WORK</h2>
+    <ol class="stages__list">
+      <li class="stage"><span class="stage__num">01</span><span class="stage__name" data-i18n="st1">Script</span><span class="stage__sub" data-i18n="st1s">Idea, story and storyboard</span><span class="stage__pay" data-i18n="stPay1">Prepayment 50%</span></li>
+      <li class="stage"><span class="stage__num">02</span><span class="stage__name" data-i18n="st2">Characters</span><span class="stage__sub" data-i18n="st2s">Look and style of the heroes</span></li>
+      <li class="stage"><span class="stage__num">03</span><span class="stage__name" data-i18n="st3">Generation</span><span class="stage__sub" data-i18n="st3s">Scenes and shots made with AI</span></li>
+      <li class="stage"><span class="stage__num">04</span><span class="stage__name" data-i18n="st4">Editing, sound &amp; titles</span><span class="stage__sub" data-i18n="st4s">Edit, music, voice and titles if needed</span></li>
+      <li class="stage"><span class="stage__num">05</span><span class="stage__name" data-i18n="st5">Delivery</span><span class="stage__sub" data-i18n="st5s">Final file and revisions</span><span class="stage__pay" data-i18n="stPay2">Remaining 50%</span></li>
+    </ol>
+  </section>
 </main>
 
 <footer class="footer"><span>© 2026 LÖVUSHKINA OLYA</span><span>AI Director &amp; Filmmaker</span></footer>
 
+<div class="print" id="print" aria-hidden="true"></div>
+
 <script>
 (function () {
-  // ---- PRICES: edit here ----
+  // ---------------- PRICES: edit here ----------------
   // rub = price on the Russian version, usd = price on the English version.
   // USD prices: rubles ÷ 83.25 (Bank of Russia rate on 8 Dec 2026), rounded.
   // ruOnly: shown only on the Russian version.
   var SERVICES = [
-    { id:'sec',    rub:250,   usd:3,   def:60, max:3600, en:['Video length','per second'],                    ru:['Длительность видео','за секунду'] },
-    { id:'char',   rub:5000,  usd:60,  def:0,  max:50,   en:['Original character design','per character'],  ru:['Создание своего персонажа','за персонажа'] },
-    { id:'script', rub:10000, usd:120, def:0,  max:50,   en:['Script development','per episode'],             ru:['Разработка сценария','за серию'] },
-    { id:'photo',  rub:30000, usd:360, def:0,  max:20,   en:['AI photoshoot (20 photos)','per package'],      ru:['Фотосессия (20 фото)','за пакет'] },
-    { id:'dub',    rub:2500,  usd:30,  def:0,  max:50,   ruOnly:true, en:['Russian dubbing','per character'], ru:['Дубляж на русский','за персонажа'] },
-    { id:'music',  rub:2500,  usd:30,  def:0,  max:50,   en:['Music (track + mixing)','per track'],           ru:['Музыка (трек + сведение)','за трек'] },
-    { id:'rounds', rub:5000,  usd:60,  def:0,  max:20,   en:['Extra round of revisions','per round · first round is free'], ru:['Доп. раунд правок','за раунд · первый раунд бесплатный'] }
+    { id:'sec',    rub:250,   usd:3,   def:60, min:5, max:600, slider:true, en:['Video length','per second'],  ru:['Длительность видео','за секунду'] },
+    { id:'char',   rub:5000,  usd:60,  def:0,  max:50,  en:['Original character design','per character'],  ru:['Создание своего персонажа','за персонажа'] },
+    { id:'script', rub:10000, usd:120, def:0,  max:50,  en:['Script development','per episode'],             ru:['Разработка сценария','за серию'] },
+    { id:'photo',  rub:30000, usd:360, def:0,  max:20,  en:['AI photoshoot (20 photos)','per package'],      ru:['Фотосессия (20 фото)','за пакет'] },
+    { id:'dub',    rub:2500,  usd:30,  def:0,  max:50,  ruOnly:true, en:['Russian dubbing','per character'], ru:['Дубляж на русский','за персонажа'] },
+    { id:'music',  rub:2500,  usd:30,  def:0,  max:50,  en:['Music (track + mixing)','per track'],           ru:['Музыка (трек + сведение)','за трек'] },
+    { id:'rounds', rub:5000,  usd:60,  def:0,  max:20,  en:['Extra round of revisions','per round · first round is free'], ru:['Доп. раунд правок','за раунд · первый раунд бесплатный'] }
   ];
-  function visible() { return SERVICES.filter(function (s) { return !(s.ruOnly && lang === 'en'); }); }
-  function price(s) { return lang === 'en' ? s.usd : s.rub; }
   var ADULT = 0.30;   // 18+ scenes: +30% to the whole cost
   var RUSH = 0.35;    // rush production: +35% to the whole cost
-  var DAYS = 10;      // standard timeline, from the day the contract is signed
+
+  // ---------------- PACKAGES: edit here ----------------
+  // q = quantities that the package fills in; ex = example work shown for it
+  var PACKS = [
+    { id:'teaser',  q:{sec:30, char:1, music:1},            ex:'sketch',
+      en:['Teaser','30 sec','A short announcement of a project or a hero'],
+      ru:['Тизер','30 сек','Короткий анонс проекта или героя'] },
+    { id:'ad',      q:{sec:30, char:1, script:1, music:1},  ex:'ad',
+      en:['Commercial','30 sec','A video for a brand or a product'],
+      ru:['Рекламный ролик','30 сек','Ролик для бренда или продукта'] },
+    { id:'clip',    q:{sec:60, char:2, script:1},           ex:'clip',
+      en:['Music video','60 sec','Visuals for the artist’s track'],
+      ru:['Музыкальный клип','60 сек','Видеоряд под трек артиста'] },
+    { id:'episode', q:{sec:180, char:3, script:1, music:1}, ex:'episode',
+      en:['Series episode','3 min','A full episode with its own script'],
+      ru:['Эпизод сериала','3 мин','Полноценная серия со своим сценарием'] }
+  ];
+
+  // ---------------- EXAMPLE WORKS ----------------
+  // Shown next to the services. A package picks its own; otherwise the length decides.
+  var WORKS = {
+    sketch:  { url:'https://youtu.be/Eg7Pe8bglNU', img:'assets/img/middleearth.jpg', title:'Middle-earth Episode Sketch', en:'AI episode sketch', ru:'Эскиз AI-эпизода' },
+    ad:      { url:'https://youtu.be/EbQj43BY_Sw', img:'assets/img/guy.jpg', title:'Guy Ritchie-style commercial', en:'Commercial', ru:'Реклама' },
+    episode: { url:'https://www.youtube.com/watch?v=5Jd4iqz0XPE', img:'assets/img/herald.jpg', title:'The Herald', en:'AI Series · The Marauders Untold', ru:'AI-сериал · The Marauders Untold' }
+    // clip: { url:'…', img:'assets/img/….jpg', title:'…', en:'Music video', ru:'Музыкальный клип' }  ← add when the music video is ready
+  };
+  function workForLength(sec) {
+    if (sec <= 40) return 'ad';
+    if (sec <= 100) return 'sketch';
+    return 'episode';
+  }
 
   var T = {
     en: { back:'Back to site', kicker:'Project calculator', title:'ESTIMATE YOUR FILM',
-      lead:'Choose what your project needs — the estimate updates instantly. Send it to me and we’ll discuss the details.',
+      lead:'Pick a ready-made package or build your own — the estimate updates instantly. Send it to me and we’ll discuss the details.',
+      packsTitle:'Start with a package', from:'from',
+      exLabel:'A similar work from my portfolio', exCta:'Watch',
       services:'Services', servicesHint:'Set the quantity — the total recalculates on the right.',
       colService:'Service', colQty:'Qty', colSum:'Amount',
       c18:'18+ scenes', c18sub:'If the video includes 18+ scenes: +30% to the total cost',
-      terms:'Additional charges', termsHint:'Applied on top of the total cost of services.', rush:'Rush production', rushSub:'+35% to the total cost, faster turnaround',
+      terms:'Additional charges', termsHint:'Applied on top of the total cost of services.',
+      rush:'Rush production', rushSub:'+35% to the total cost, faster turnaround',
       estimate:'ESTIMATE', timeline:'Timeline', subtotal:'Subtotal', adultFee:'18+ scenes (+30%)', rushFee:'Rush production (+35%)', total:'Total',
       prepay:'Prepayment 50%', rest:'On delivery',
       daysStd:'10 days from contract signing', daysRush:'under 10 days — by agreement',
       noteRounds:'The first round of revisions is free. This is a preliminary estimate; the final price is confirmed after we discuss the project.',
-      sendTg:'Discuss in Telegram', sendMail:'Send by email', copy:'Copy estimate', reset:'Reset',
+      sendTg:'Discuss in Telegram', sendMail:'Send by email', pdf:'Download PDF', copy:'Copy estimate', reset:'Reset',
       copied:'Copied — paste it into a message', copyFail:'Could not copy — please select the text manually',
-      days:function(n){return n + (n === 1 ? ' day' : ' days');}, dec:'Decrease', inc:'Increase',
-      mailSubject:'Project estimate', mailHi:'Hi Olya! Here is my project estimate:' },
+      dec:'Decrease', inc:'Increase', lengthAria:'Video length in seconds',
+      mailSubject:'Project estimate', mailHi:'Hi Olya! Here is my project estimate:',
+      stagesTitle:'HOW WE WORK', st1:'Script', st1s:'Idea, story and storyboard', st2:'Characters', st2s:'Look and style of the heroes',
+      st3:'Generation', st3s:'Scenes and shots made with AI', st4:'Editing, sound & titles', st4s:'Edit, music, voice and titles if needed',
+      st5:'Delivery', st5s:'Final file and revisions', stPay1:'Prepayment 50%', stPay2:'Remaining 50%',
+      pdfTitle:'Project estimate', pdfPackage:'Package', pdfDate:'Date', pdfContacts:'Contacts' },
     ru: { back:'На сайт', kicker:'Калькулятор проекта', title:'РАССЧИТАЙТЕ СВОЙ ФИЛЬМ',
-      lead:'Выберите, что нужно вашему проекту, — смета обновится сразу. Отправьте её мне, и обсудим детали.',
+      lead:'Выберите готовый пакет или соберите свой — смета обновится сразу. Отправьте её мне, и обсудим детали.',
+      packsTitle:'Начните с готового пакета', from:'от',
+      exLabel:'Похожая работа из портфолио', exCta:'Смотреть',
       services:'Услуги', servicesHint:'Укажите количество — стоимость пересчитается справа.',
       colService:'Услуга', colQty:'Кол-во', colSum:'Сумма',
       c18:'Сцены 18+', c18sub:'Если в видео планируются сцены 18+: +30% ко всей стоимости',
-      terms:'Дополнительно', termsHint:'Наценки добавляются ко всей стоимости услуг.', rush:'Ускоренное производство', rushSub:'+35% ко всей стоимости, сдача быстрее стандартного срока',
+      terms:'Дополнительно', termsHint:'Наценки добавляются ко всей стоимости услуг.',
+      rush:'Ускоренное производство', rushSub:'+35% ко всей стоимости, сдача быстрее стандартного срока',
       estimate:'СМЕТА', timeline:'Срок изготовления', subtotal:'Подытог', adultFee:'Сцены 18+ (+30%)', rushFee:'Ускоренное производство (+35%)', total:'Итого',
       prepay:'Предоплата 50%', rest:'Остаток при сдаче',
       daysStd:'10 дней с момента подписания договора', daysRush:'меньше 10 дней — по договорённости',
       noteRounds:'Первый раунд правок бесплатный. Это предварительная смета; итоговая цена согласуется после обсуждения проекта.',
-      sendTg:'Обсудить в Telegram', sendMail:'Отправить на почту', copy:'Скопировать смету', reset:'Сбросить',
+      sendTg:'Обсудить в Telegram', sendMail:'Отправить на почту', pdf:'Скачать PDF', copy:'Скопировать смету', reset:'Сбросить',
       copied:'Скопировано — вставьте в сообщение', copyFail:'Не удалось скопировать — выделите текст вручную',
-      days:function(n){var m10=n%10,m100=n%100;var w=(m10===1&&m100!==11)?'день':(m10>=2&&m10<=4&&(m100<12||m100>14))?'дня':'дней';return n+' '+w;},
-      dec:'Меньше', inc:'Больше', mailSubject:'Смета проекта', mailHi:'Здравствуйте, Оля! Вот смета моего проекта:' }
+      dec:'Меньше', inc:'Больше', lengthAria:'Длительность видео в секундах',
+      mailSubject:'Смета проекта', mailHi:'Здравствуйте, Оля! Вот смета моего проекта:',
+      stagesTitle:'КАК ИДЁТ РАБОТА', st1:'Сценарий', st1s:'Идея, сюжет и раскадровка', st2:'Персонажи', st2s:'Внешность и стиль героев',
+      st3:'Генерация', st3s:'Сцены и кадры с AI', st4:'Монтаж, звук и титры', st4s:'Сборка, музыка, голос и титры, если нужны',
+      st5:'Сдача', st5s:'Финальный файл и правки', stPay1:'Предоплата 50%', stPay2:'Остаток 50%',
+      pdfTitle:'Смета проекта', pdfPackage:'Пакет', pdfDate:'Дата', pdfContacts:'Контакты' }
   };
 
   var lang = 'en';
   var qty = {};
+  var activePack = null;
   SERVICES.forEach(function (s) { qty[s.id] = s.def; });
   var rows = document.getElementById('rows');
   var rush = document.getElementById('rush');
   var c18 = document.getElementById('cinema18');
 
-  function rub(n) {
+  function visible() { return SERVICES.filter(function (s) { return !(s.ruOnly && lang === 'en'); }); }
+  function price(s) { return lang === 'en' ? s.usd : s.rub; }
+  function money(n) {
     if (lang === 'en') return '$' + Math.round(n).toLocaleString('en-US');
     return '₽' + Math.round(n).toLocaleString('ru-RU').replace(/ | /g, ' ');
   }
+  function mmss(sec) { var m = Math.floor(sec / 60), s = sec % 60; return m + ':' + (s < 10 ? '0' : '') + s; }
+  function byId(id) { return SERVICES.filter(function (x) { return x.id === id; })[0]; }
 
+  // ---------- packages ----------
+  function packCost(p) {
+    var sum = 0;
+    for (var k in p.q) { var s = byId(k); if (!(s.ruOnly && lang === 'en')) sum += price(s) * p.q[k]; }
+    return sum;
+  }
+  function buildPacks() {
+    var box = document.getElementById('packs');
+    box.innerHTML = '';
+    PACKS.forEach(function (p) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'pack';
+      b.setAttribute('aria-pressed', String(activePack === p.id));
+      var t = p[lang];
+      b.innerHTML = '<span class="pack__dur"></span><span class="pack__name"></span><span class="pack__sub"></span><span class="pack__price"></span>';
+      b.querySelector('.pack__dur').textContent = t[1];
+      b.querySelector('.pack__name').textContent = t[0];
+      b.querySelector('.pack__sub').textContent = t[2];
+      b.querySelector('.pack__price').textContent = T[lang].from + ' ' + money(packCost(p));
+      b.addEventListener('click', function () { applyPack(p.id); });
+      box.appendChild(b);
+    });
+  }
+  function applyPack(id) {
+    var p = PACKS.filter(function (x) { return x.id === id; })[0];
+    SERVICES.forEach(function (s) { qty[s.id] = p.q[s.id] || 0; });
+    activePack = id;
+    buildPacks(); buildRows(); calc();
+  }
+  function markPacks() {
+    document.querySelectorAll('.pack').forEach(function (b, i) {
+      b.setAttribute('aria-pressed', String(activePack === PACKS[i].id));
+    });
+  }
+
+  // ---------- service rows ----------
   function buildRows() {
     rows.innerHTML = '';
     visible().forEach(function (s) {
       var row = document.createElement('div');
-      row.className = 'row';
-      row.innerHTML =
-        '<div class="row__info"><div class="row__name"></div><div class="row__price"></div></div>' +
-        '<div class="stepper"><button type="button" data-d="-1">−</button>' +
-        '<input type="number" inputmode="numeric" min="0" step="1"><button type="button" data-d="1">+</button></div>' +
-        '<div class="row__sum"></div>';
       var t = s[lang];
-      row.querySelector('.row__name').textContent = t[0];
-      row.querySelector('.row__price').textContent = rub(price(s)) + ' / ' + t[1];
-      var input = row.querySelector('input');
-      input.value = qty[s.id];
-      input.max = s.max;
-      input.setAttribute('aria-label', t[0]);
-      var btns = row.querySelectorAll('button');
-      btns[0].setAttribute('aria-label', T[lang].dec + ': ' + t[0]);
-      btns[1].setAttribute('aria-label', T[lang].inc + ': ' + t[0]);
-      // seconds change in steps of 5, everything else by 1
-      var stepSize = s.id === 'sec' ? 5 : 1;
-      btns.forEach(function (b) {
-        b.addEventListener('click', function () {
-          set(s, qty[s.id] + stepSize * Number(b.getAttribute('data-d')), input);
+      if (s.slider) {
+        row.className = 'row row--slider';
+        row.innerHTML =
+          '<div class="row__info"><div class="row__name"></div><div class="row__price"></div></div>' +
+          '<div class="row__sum"></div>' +
+          '<div class="slider"><input type="range"><output class="slider__val"></output></div>';
+        var range = row.querySelector('input'), out = row.querySelector('output');
+        range.min = s.min; range.max = s.max; range.step = 5; range.value = qty[s.id];
+        range.setAttribute('aria-label', T[lang].lengthAria);
+        var paint = function () {
+          out.textContent = mmss(qty[s.id]);
+          range.setAttribute('aria-valuetext', mmss(qty[s.id]));
+          range.style.setProperty('--p', ((qty[s.id] - s.min) / (s.max - s.min) * 100) + '%');
+        };
+        range.addEventListener('input', function () { set(s, Number(range.value)); paint(); });
+        row._paint = paint; paint();
+      } else {
+        row.className = 'row';
+        row.innerHTML =
+          '<div class="row__info"><div class="row__name"></div><div class="row__price"></div></div>' +
+          '<div class="stepper"><button type="button" data-d="-1">−</button>' +
+          '<input type="number" inputmode="numeric" min="0" step="1"><button type="button" data-d="1">+</button></div>' +
+          '<div class="row__sum"></div>';
+        var input = row.querySelector('input');
+        input.value = qty[s.id]; input.max = s.max;
+        input.setAttribute('aria-label', t[0]);
+        var btns = row.querySelectorAll('button');
+        btns[0].setAttribute('aria-label', T[lang].dec + ': ' + t[0]);
+        btns[1].setAttribute('aria-label', T[lang].inc + ': ' + t[0]);
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () { set(s, qty[s.id] + Number(b.getAttribute('data-d'))); input.value = qty[s.id]; });
         });
-      });
-      input.addEventListener('input', function () {
-        var v = parseInt(input.value, 10);
-        set(s, isNaN(v) ? 0 : v, null);
-      });
-      input.addEventListener('blur', function () { input.value = qty[s.id]; });
+        input.addEventListener('input', function () { var v = parseInt(input.value, 10); set(s, isNaN(v) ? 0 : v); });
+        input.addEventListener('blur', function () { input.value = qty[s.id]; });
+      }
+      row.querySelector('.row__name').textContent = t[0];
+      row.querySelector('.row__price').textContent = money(price(s)) + ' / ' + t[1];
       row._sum = row.querySelector('.row__sum');
       row._id = s.id;
       rows.appendChild(row);
     });
   }
-
-  function set(s, v, input) {
-    v = Math.max(0, Math.min(s.max, Math.round(v)));
+  function set(s, v) {
+    v = Math.max(s.min || 0, Math.min(s.max, Math.round(v)));
     qty[s.id] = v;
-    if (input) input.value = v;
+    activePack = null;   // any manual change turns the package into a custom project
+    markPacks();
     calc();
   }
 
-  function calc() {
+  // ---------- example work ----------
+  function showExample() {
+    var key = null;
+    if (activePack) { key = PACKS.filter(function (p) { return p.id === activePack; })[0].ex; }
+    if (!key || !WORKS[key]) key = workForLength(qty.sec);
+    var w = WORKS[key], a = document.getElementById('example');
+    if (!w) { a.hidden = true; return; }
+    a.hidden = false;
+    a.href = w.url;
+    document.getElementById('exImg').src = w.img;
+    document.getElementById('exTitle').textContent = w.title;
+    document.getElementById('exMeta').textContent = w[lang];
+  }
+
+  // ---------- totals ----------
+  function totals() {
     var subtotal = 0;
-    Array.prototype.forEach.call(rows.children, function (row) {
-      var s = SERVICES.filter(function (x) { return x.id === row._id; })[0];
-      var sum = price(s) * qty[s.id];
-      subtotal += sum;
-      row._sum.textContent = rub(sum);
-      row._sum.classList.toggle('zero', sum === 0);
-    });
-    // both surcharges are counted on the subtotal and added together
+    visible().forEach(function (s) { subtotal += price(s) * qty[s.id]; });
     var adultFee = c18.checked ? subtotal * ADULT : 0;
     var fee = rush.checked ? subtotal * RUSH : 0;
     var total = Math.round(subtotal + adultFee + fee);
-    var d = rush.checked ? T[lang].daysRush : T[lang].daysStd;
-    document.getElementById('days').textContent = d;
-    document.getElementById('subtotal').textContent = rub(subtotal);
-    document.getElementById('adultFee').textContent = rub(adultFee);
-    document.getElementById('rushFee').textContent = rub(fee);
-    document.getElementById('total').textContent = rub(total);
-    document.getElementById('prepay').textContent = rub(Math.ceil(total / 2));
-    document.getElementById('rest').textContent = rub(total - Math.ceil(total / 2));
-    var text = summary(subtotal, adultFee, fee, total, d);
+    return { subtotal: subtotal, adultFee: adultFee, fee: fee, total: total,
+      prepay: Math.ceil(total / 2), rest: total - Math.ceil(total / 2),
+      days: rush.checked ? T[lang].daysRush : T[lang].daysStd };
+  }
+  function calc() {
+    Array.prototype.forEach.call(rows.children, function (row) {
+      var s = byId(row._id), sum = price(s) * qty[s.id];
+      row._sum.textContent = money(sum);
+      row._sum.classList.toggle('zero', sum === 0);
+      if (row._paint) row._paint();
+    });
+    var r = totals();
+    document.getElementById('days').textContent = r.days;
+    document.getElementById('subtotal').textContent = money(r.subtotal);
+    document.getElementById('adultFee').textContent = money(r.adultFee);
+    document.getElementById('rushFee').textContent = money(r.fee);
+    document.getElementById('total').textContent = money(r.total);
+    document.getElementById('prepay').textContent = money(r.prepay);
+    document.getElementById('rest').textContent = money(r.rest);
+    var text = summary(r);
     document.getElementById('mail').href = 'mailto:ollya.levushkina@gmail.com?subject=' +
       encodeURIComponent(T[lang].mailSubject) + '&body=' + encodeURIComponent(T[lang].mailHi + '\n\n' + text);
+    showExample();
     return text;
   }
-
-  function summary(subtotal, adultFee, fee, total, d) {
+  function packName() {
+    if (!activePack) return null;
+    var p = PACKS.filter(function (x) { return x.id === activePack; })[0];
+    return p[lang][0] + ' (' + p[lang][1] + ')';
+  }
+  function lines(r) {
     var t = T[lang], out = [];
     visible().forEach(function (s) {
-      if (qty[s.id] > 0) out.push('• ' + s[lang][0] + ': ' + qty[s.id] + ' × ' + rub(price(s)) + ' = ' + rub(price(s) * qty[s.id]));
+      if (qty[s.id] > 0) {
+        var q = s.slider ? mmss(qty[s.id]) + ' (' + qty[s.id] + ')' : qty[s.id];
+        out.push([s[lang][0] + ': ' + q + ' × ' + money(price(s)), money(price(s) * qty[s.id])]);
+      }
     });
-    out.push(t.subtotal + ': ' + rub(subtotal));
-    if (c18.checked) out.push('• ' + t.adultFee + ': ' + rub(adultFee));
-    if (rush.checked) out.push('• ' + t.rushFee + ': ' + rub(fee));
+    return out;
+  }
+  function summary(r) {
+    var t = T[lang], out = [];
+    if (packName()) out.push(t.pdfPackage + ': ' + packName());
+    lines(r).forEach(function (l) { out.push('• ' + l[0] + ' = ' + l[1]); });
+    out.push(t.subtotal + ': ' + money(r.subtotal));
+    if (c18.checked) out.push('• ' + t.adultFee + ': ' + money(r.adultFee));
+    if (rush.checked) out.push('• ' + t.rushFee + ': ' + money(r.fee));
     out.push('');
-    out.push(t.timeline + ': ' + d);
-    out.push(t.total + ': ' + rub(total));
-    out.push(t.prepay + ': ' + rub(Math.ceil(total / 2)) + ' · ' + t.rest + ': ' + rub(total - Math.ceil(total / 2)));
+    out.push(t.timeline + ': ' + r.days);
+    out.push(t.total + ': ' + money(r.total));
+    out.push(t.prepay + ': ' + money(r.prepay) + ' · ' + t.rest + ': ' + money(r.rest));
     return out.join('\n');
   }
 
+  // ---------- printable PDF ----------
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function printEstimate() {
+    var r = totals(), t = T[lang];
+    var rowsHtml = lines(r).map(function (l) { return '<tr><td>' + esc(l[0]) + '</td><td>' + esc(l[1]) + '</td></tr>'; }).join('');
+    rowsHtml += '<tr><td>' + esc(t.subtotal) + '</td><td>' + esc(money(r.subtotal)) + '</td></tr>';
+    if (c18.checked) rowsHtml += '<tr><td>' + esc(t.adultFee) + '</td><td>' + esc(money(r.adultFee)) + '</td></tr>';
+    if (rush.checked) rowsHtml += '<tr><td>' + esc(t.rushFee) + '</td><td>' + esc(money(r.fee)) + '</td></tr>';
+    rowsHtml += '<tr class="p-total"><td>' + esc(t.total) + '</td><td>' + esc(money(r.total)) + '</td></tr>';
+    var date = new Date().toLocaleDateString(lang === 'ru' ? 'ru-RU' : 'en-GB');
+    document.getElementById('print').innerHTML =
+      '<div class="print__head"><span class="print__logo">LÖVUSHKINA OLYA</span><span>AI Director &amp; Filmmaker</span></div>' +
+      '<h1>' + esc(t.pdfTitle) + '</h1>' +
+      '<p>' + esc(t.pdfDate) + ': ' + esc(date) + (packName() ? ' · ' + esc(t.pdfPackage) + ': ' + esc(packName()) : '') + '</p>' +
+      '<table>' + rowsHtml + '</table>' +
+      '<div class="print__foot"><p><b>' + esc(t.timeline) + ':</b> ' + esc(r.days) + '<br><b>' + esc(t.prepay) + ':</b> ' + esc(money(r.prepay)) +
+      ' · <b>' + esc(t.rest) + ':</b> ' + esc(money(r.rest)) + '</p><p>' + esc(t.noteRounds) + '</p>' +
+      '<p><b>' + esc(t.pdfContacts) + ':</b> levushkina.com · ollya.levushkina@gmail.com · Telegram @LevushkinaOlga</p></div>';
+    var old = document.title;
+    document.title = (lang === 'ru' ? 'Смета — LÖVUSHKINA OLYA' : 'Estimate — LÖVUSHKINA OLYA');
+    window.print();
+    document.title = old;
+  }
+
+  // ---------- language ----------
   function setLang(l) {
     lang = l;
     document.documentElement.lang = l;
@@ -348,8 +597,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l));
     });
     document.title = (l === 'ru' ? 'Калькулятор проекта' : 'Project calculator') + ' — LÖVUSHKINA OLYA';
-    buildRows();
-    calc();
+    buildPacks(); buildRows(); calc();
   }
 
   document.querySelectorAll('.lang button').forEach(function (b) {
@@ -358,28 +606,29 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   rush.addEventListener('change', calc);
   c18.addEventListener('change', calc);
 
+  function flash(ok) {
+    var msg = document.getElementById('copied');
+    msg.textContent = ok ? T[lang].copied : T[lang].copyFail;
+    setTimeout(function () { msg.textContent = ''; }, 3500);
+  }
   document.getElementById('copy').addEventListener('click', function () {
-    var text = calc(), msg = document.getElementById('copied');
-    function done(ok) { msg.textContent = ok ? T[lang].copied : T[lang].copyFail; setTimeout(function () { msg.textContent = ''; }, 3500); }
+    var text = calc();
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
-    } else { done(false); }
+      navigator.clipboard.writeText(text).then(function () { flash(true); }, function () { flash(false); });
+    } else { flash(false); }
   });
   // Telegram can't prefill a message to a person, so copy the estimate first, then open the chat
   document.getElementById('tg').addEventListener('click', function () {
     var text = calc();
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () {
-        var msg = document.getElementById('copied');
-        msg.textContent = T[lang].copied;
-        setTimeout(function () { msg.textContent = ''; }, 3500);
-      }, function () {});
+      navigator.clipboard.writeText(text).then(function () { flash(true); }, function () {});
     }
   });
+  document.getElementById('pdf').addEventListener('click', printEstimate);
   document.getElementById('reset').addEventListener('click', function () {
     SERVICES.forEach(function (s) { qty[s.id] = s.def; });
-    rush.checked = false; c18.checked = false;
-    buildRows(); calc();
+    rush.checked = false; c18.checked = false; activePack = null;
+    buildPacks(); buildRows(); calc();
   });
 
   var q = new URLSearchParams(location.search).get('lang');
