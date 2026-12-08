@@ -151,6 +151,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 .contact .wrap{padding-top:120px;padding-bottom:48px;display:flex;flex-direction:column;gap:56px}
 .contact__title{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(52px,11vw,180px);line-height:.92}
 .contact__links{display:flex;flex-wrap:wrap;gap:16px}
+.pill--blue{background:var(--blue);border-color:var(--blue);color:var(--white)}
+.pill--blue:hover{background:var(--white);border-color:var(--white);color:var(--red)}
 .contact__links .pill{font-size:16px;text-transform:none;letter-spacing:.06em}
 @media (max-width:620px){.contact__links .pill{font-size:14px;letter-spacing:.02em;padding:14px 20px}}
 .footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid rgba(255,255,255,.3);padding-top:24px;font-size:13px}
@@ -180,6 +182,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
       <a href="#case" data-i18n="navCase">Case</a>
       <a href="#about" data-i18n="navAbout">About</a>
       <a href="#contact" data-i18n="navContact">Contact</a>
+      <a class="calc-link" href="calculator.html" data-i18n="navCalc">Price</a>
     </div>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-lang="en" aria-pressed="true">EN</button>
@@ -361,6 +364,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
   <div class="wrap">
     <h2 class="contact__title" id="contact-title" data-i18n="contactTitle">LET’S MAKE A FILM</h2>
     <div class="contact__links">
+      <a class="pill pill--blue calc-link" href="calculator.html" data-i18n="calcBtn">Estimate your project →</a>
       <a class="pill pill--solid" href="https://www.instagram.com/levushkina.olya/" target="_blank" rel="noopener">Instagram · @levushkina.olya</a>
       <a class="pill pill--line" href="mailto:ollya.levushkina@gmail.com">Email · ollya.levushkina@gmail.com</a>
       <a class="pill pill--line" href="https://t.me/LevushkinaOlga" target="_blank" rel="noopener">Telegram · @LevushkinaOlga</a>
@@ -385,7 +389,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 (function () {
   var T = {
     en: {
-      navWorks:'Works', navCase:'Case', navAbout:'About', navContact:'Contact',
+      navWorks:'Works', navCase:'Case', navAbout:'About', navContact:'Contact', navCalc:'Price', calcBtn:'Estimate your project →',
       worksBtn:'Watch my work', worksTitle:'WORKS',
       bio:'Theatre education and experience in film. I combine directing with AI to create films, animation, music videos and series.',
       wInside:'Animated short', wWitch:'Sitcom', wGuy:'Commercial', wSeries:'AI Series · The Marauders Untold', wStop:'Animated short · stop-motion style', wSketch:'AI episode sketch', wAnime:'Anime episode', wClip:'Animated music video',
@@ -401,7 +405,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
       contactTitle:'LET’S MAKE A FILM', up:'Up', close:'Close'
     },
     ru: {
-      navWorks:'Работы', navCase:'Кейс', navAbout:'Обо мне', navContact:'Контакты',
+      navWorks:'Работы', navCase:'Кейс', navAbout:'Обо мне', navContact:'Контакты', navCalc:'Стоимость', calcBtn:'Рассчитать проект →',
       worksBtn:'Смотреть работы', worksTitle:'РАБОТЫ',
       bio:'Театральное образование и опыт работы в кино. Соединяю режиссуру с возможностями AI и создаю фильмы, анимацию, клипы и сериалы.',
       wInside:'Анимационный короткий метр', wWitch:'Ситком', wGuy:'Реклама', wSeries:'AI-сериал · The Marauders Untold', wStop:'Анимационный короткий метр · стоп-моушен', wSketch:'Эскиз AI-эпизода', wAnime:'Аниме-эпизод', wClip:'Анимационный музыкальный клип',
@@ -421,6 +425,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
   function setLang(lang) {
     var t = T[lang] || T.en;
     document.documentElement.lang = lang;
+    document.querySelectorAll('.calc-link').forEach(function (a) { a.href = 'calculator.html' + (lang === 'ru' ? '?lang=ru' : ''); });
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var k = el.getAttribute('data-i18n');
       if (t[k] != null) el.textContent = t[k];
