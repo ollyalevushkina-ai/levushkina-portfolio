@@ -278,8 +278,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   <section class="stages" aria-labelledby="stages-title">
     <h2 id="stages-title" data-i18n="stagesTitle">HOW WE WORK</h2>
     <ol class="stages__list">
-      <li class="stage"><span class="stage__num">01</span><span class="stage__name" data-i18n="st1">Script</span><span class="stage__sub" data-i18n="st1s">Idea, story and storyboard</span><span class="stage__pay" data-i18n="stPay1">Prepayment 50%</span></li>
-      <li class="stage"><span class="stage__num">02</span><span class="stage__name" data-i18n="st2">Characters</span><span class="stage__sub" data-i18n="st2s">Look and style of the heroes</span></li>
+      <li class="stage"><span class="stage__num">01</span><span class="stage__name" data-i18n="st1">Contract</span><span class="stage__sub" data-i18n="st1s">Signing the contract and prepayment</span><span class="stage__pay" data-i18n="stPay1">Prepayment 50%</span></li>
+      <li class="stage"><span class="stage__num">02</span><span class="stage__name" data-i18n="st2">Characters &amp; locations</span><span class="stage__sub" data-i18n="st2s">Look of the heroes and the world</span></li>
       <li class="stage"><span class="stage__num">03</span><span class="stage__name" data-i18n="st3">Generation</span><span class="stage__sub" data-i18n="st3s">Scenes and shots made with AI</span></li>
       <li class="stage"><span class="stage__num">04</span><span class="stage__name" data-i18n="st4">Editing, sound &amp; titles</span><span class="stage__sub" data-i18n="st4s">Edit, music, voice and titles if needed</span></li>
       <li class="stage"><span class="stage__num">05</span><span class="stage__name" data-i18n="st5">Delivery</span><span class="stage__sub" data-i18n="st5s">Final file and revisions</span><span class="stage__pay" data-i18n="stPay2">Remaining 50%</span></li>
@@ -299,7 +299,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   // ruOnly: shown only on the Russian version.
   var SERVICES = [
     { id:'sec',    rub:250,   usd:3,   def:60, min:5, max:600, slider:true, en:['Video length','per second'],  ru:['Длительность видео','за секунду'] },
-    { id:'char',   rub:5000,  usd:60,  def:0,  max:50,  en:['Original character design','per character'],  ru:['Создание своего персонажа','за персонажа'] },
+    { id:'char',   rub:5000,  usd:60,  def:0,  max:50,  en:['Character design','per character'],  ru:['Создание персонажа','за персонажа'] },
     { id:'adapt',  rub:10000, usd:120, stepRub:2500, stepUsd:30, def:0, max:50, en:['Script adaptation','based on an existing story'], ru:['Адаптация сценария','по готовому произведению'] },
     { id:'script', rub:15000, usd:180, stepRub:5000, stepUsd:60, def:0, max:50, en:['Original script','written from scratch'], ru:['Оригинальный сценарий','с нуля'] },
     { id:'photo',  rub:30000, usd:360, def:0,  max:20,  en:['AI photoshoot (20 photos)','per package'],      ru:['Фотосессия (20 фото)','за пакет'] },
@@ -361,7 +361,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       copied:'Copied — paste it into a message', copyFail:'Could not copy — please select the text manually',
       dec:'Decrease', inc:'Increase', scrTitle:'Script', scrNone:'Not selected · tap an option to add a script', lengthAria:'Video length in seconds',
       mailSubject:'Project estimate', mailHi:'Hi Olya! Here is my project estimate:',
-      stagesTitle:'HOW WE WORK', st1:'Script', st1s:'Idea, story and storyboard', st2:'Characters', st2s:'Look and style of the heroes',
+      stagesTitle:'HOW WE WORK', st1:'Contract', st1s:'Signing the contract and prepayment', st2:'Characters & locations', st2s:'Look of the heroes and the world',
       st3:'Generation', st3s:'Scenes and shots made with AI', st4:'Editing, sound & titles', st4s:'Edit, music, voice and titles if needed',
       st5:'Delivery', st5s:'Final file and revisions', stPay1:'Prepayment 50%', stPay2:'Remaining 50%',
       pdfTitle:'Project estimate', pdfPackage:'Package', pdfDate:'Date', pdfContacts:'Contacts' },
@@ -382,7 +382,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       copied:'Скопировано — вставьте в сообщение', copyFail:'Не удалось скопировать — выделите текст вручную',
       dec:'Меньше', inc:'Больше', scrTitle:'Сценарий', scrNone:'Не выбран · нажмите на вариант, чтобы добавить', lengthAria:'Длительность видео в секундах',
       mailSubject:'Смета проекта', mailHi:'Здравствуйте, Оля! Вот смета моего проекта:',
-      stagesTitle:'КАК ИДЁТ РАБОТА', st1:'Сценарий', st1s:'Идея, сюжет и раскадровка', st2:'Персонажи', st2s:'Внешность и стиль героев',
+      stagesTitle:'КАК ИДЁТ РАБОТА', st1:'Договор', st1s:'Подписание договора и предоплата', st2:'Персонажи и локации', st2s:'Внешность героев и мир, где они живут',
       st3:'Генерация', st3s:'Сцены и кадры с AI', st4:'Монтаж, звук и титры', st4s:'Сборка, музыка, голос и титры, если нужны',
       st5:'Сдача', st5s:'Финальный файл и правки', stPay1:'Предоплата 50%', stPay2:'Остаток 50%',
       pdfTitle:'Смета проекта', pdfPackage:'Пакет', pdfDate:'Дата', pdfContacts:'Контакты' }
