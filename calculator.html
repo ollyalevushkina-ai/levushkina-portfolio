@@ -108,7 +108,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
 .row--choice{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name sum" "opts opts";row-gap:14px}
 .row--choice .row__info{grid-area:name}.row--choice .row__sum{grid-area:sum}
-.opts{grid-area:opts;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.opts{grid-area:opts;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 @media (max-width:620px){.opts{grid-template-columns:minmax(0,1fr)}}
 .opt{font:inherit;color:var(--white);background:transparent;border:1px solid rgba(255,255,255,.45);border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .opt:hover{border-color:var(--white)}
@@ -359,7 +359,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       noteRounds:'The first round of revisions is free. This is a preliminary estimate; the final price is confirmed after we discuss the project.',
       sendTg:'Discuss in Telegram', sendMail:'Send by email', pdf:'Download PDF', copy:'Copy estimate', reset:'Reset',
       copied:'Copied — paste it into a message', copyFail:'Could not copy — please select the text manually',
-      dec:'Decrease', inc:'Increase', scrTitle:'Script', scrNone:'Client’s own script', scrNoneSub:'you bring a finished script — no charge', lengthAria:'Video length in seconds',
+      dec:'Decrease', inc:'Increase', scrTitle:'Script', scrNone:'Not selected · tap an option to add a script', lengthAria:'Video length in seconds',
       mailSubject:'Project estimate', mailHi:'Hi Olya! Here is my project estimate:',
       stagesTitle:'HOW WE WORK', st1:'Script', st1s:'Idea, story and storyboard', st2:'Characters', st2s:'Look and style of the heroes',
       st3:'Generation', st3s:'Scenes and shots made with AI', st4:'Editing, sound & titles', st4s:'Edit, music, voice and titles if needed',
@@ -380,7 +380,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       noteRounds:'Первый раунд правок бесплатный. Это предварительная смета; итоговая цена согласуется после обсуждения проекта.',
       sendTg:'Обсудить в Telegram', sendMail:'Отправить на почту', pdf:'Скачать PDF', copy:'Скопировать смету', reset:'Сбросить',
       copied:'Скопировано — вставьте в сообщение', copyFail:'Не удалось скопировать — выделите текст вручную',
-      dec:'Меньше', inc:'Больше', scrTitle:'Сценарий', scrNone:'Свой сценарий', scrNoneSub:'у вас уже есть готовый сценарий — бесплатно', lengthAria:'Длительность видео в секундах',
+      dec:'Меньше', inc:'Больше', scrTitle:'Сценарий', scrNone:'Не выбран · нажмите на вариант, чтобы добавить', lengthAria:'Длительность видео в секундах',
       mailSubject:'Смета проекта', mailHi:'Здравствуйте, Оля! Вот смета моего проекта:',
       stagesTitle:'КАК ИДЁТ РАБОТА', st1:'Сценарий', st1s:'Идея, сюжет и раскадровка', st2:'Персонажи', st2s:'Внешность и стиль героев',
       st3:'Генерация', st3s:'Сцены и кадры с AI', st4:'Монтаж, звук и титры', st4s:'Сборка, музыка, голос и титры, если нужны',
@@ -519,13 +519,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     row.innerHTML = '<div class="row__info"><div class="row__name"></div><div class="row__price"></div></div><div class="row__sum"></div><div class="opts" role="group"></div>';
     row.querySelector('.row__name').textContent = T[lang].scrTitle;
     row.querySelector('.opts').setAttribute('aria-label', T[lang].scrTitle);
-    var opts = [['none', T[lang].scrNone, T[lang].scrNoneSub], ['adapt'], ['script']];
+    var opts = [['adapt'], ['script']];
     opts.forEach(function (o) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b._v = o[0];
       if (o[0] === 'none') { b.innerHTML = '<b></b><span></span>'; b.children[0].textContent = o[1]; b.children[1].textContent = o[2]; }
       else { var sv = byId(o[0]); b.innerHTML = '<b></b><span></span><span></span>'; b.children[0].textContent = sv[lang][0]; b.children[1].textContent = sv[lang][1]; b.children[2].textContent = stepNote(sv); }
       b.addEventListener('click', function () {
-        qty.adapt = o[0] === 'adapt' ? 1 : 0; qty.script = o[0] === 'script' ? 1 : 0;
+        var pick = scrChoice() === o[0] ? 'none' : o[0];   // clicking the chosen one again removes the script
+        qty.adapt = pick === 'adapt' ? 1 : 0; qty.script = pick === 'script' ? 1 : 0;
         activePack = null; markPacks(); calc();
       });
       row.querySelector('.opts').appendChild(b);
