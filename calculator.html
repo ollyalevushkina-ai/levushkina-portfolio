@@ -92,6 +92,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .estimate h2{margin:0 0 18px;font-family:var(--display);font-weight:400;font-size:44px;line-height:1}
 .line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid rgba(117,6,8,.2);font-size:15px}
 .line b{font-family:var(--label);font-weight:700;font-size:17px;letter-spacing:.03em;white-space:nowrap}
+.line--days{flex-direction:column;gap:4px}
+.line--days b{white-space:normal;font-size:18px}
 .total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:18px 0 8px;margin-top:6px;border-top:2px solid var(--red)}
 .total span{font-family:var(--label);font-weight:700;font-size:18px;letter-spacing:.1em;text-transform:uppercase}
 .total b{font-family:var(--display);font-weight:400;font-size:clamp(40px,4vw,52px);line-height:1}
@@ -143,31 +145,31 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
         <label class="check">
           <input type="checkbox" id="cinema18">
           <span class="box" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#750608" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
-          <span><span class="check__title" data-i18n="c18">Cinema 18+ (package)</span><span class="check__sub" data-i18n="c18sub">Discussed separately — price on request</span></span>
+          <span><span class="check__title" data-i18n="c18">18+ scenes</span><span class="check__sub" data-i18n="c18sub">If the video includes 18+ scenes: +30% to the total cost</span></span>
         </label>
       </section>
 
       <section class="panel" aria-labelledby="terms-title">
-        <h2 id="terms-title" data-i18n="terms">Terms</h2>
+        <h2 id="terms-title" data-i18n="terms">Timing</h2>
         <label class="check">
           <input type="checkbox" id="rush">
           <span class="box" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#750608" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>
-          <span><span class="check__title" data-i18n="rush">Rush</span><span class="check__sub" data-i18n="rushSub">+30% to the cost, faster production</span></span>
+          <span><span class="check__title" data-i18n="rush">Rush production</span><span class="check__sub" data-i18n="rushSub">+35% to the total cost, faster turnaround</span></span>
         </label>
       </section>
     </div>
 
     <aside class="estimate" aria-labelledby="est-title" aria-live="polite">
       <h2 id="est-title" data-i18n="estimate">ESTIMATE</h2>
-      <div class="line"><span data-i18n="timeline">Timeline</span><b id="days">—</b></div>
+      <div class="line line--days"><span data-i18n="timeline">Timeline</span><b id="days">—</b></div>
       <div class="line"><span data-i18n="subtotal">Subtotal</span><b id="subtotal">—</b></div>
-      <div class="line"><span data-i18n="rushFee">Rush fee (+30%)</span><b id="rushFee">—</b></div>
+      <div class="line"><span data-i18n="adultFee">18+ scenes (+30%)</span><b id="adultFee">—</b></div>
+      <div class="line"><span data-i18n="rushFee">Rush production (+35%)</span><b id="rushFee">—</b></div>
       <div class="total"><span data-i18n="total">Total</span><b id="total">—</b></div>
       <div class="split">
         <div><small data-i18n="prepay">Prepayment 50%</small><b id="prepay">—</b></div>
         <div><small data-i18n="rest">On delivery</small><b id="rest">—</b></div>
       </div>
-      <p class="note note--18" id="note18" data-i18n="note18">+ Cinema 18+ package: price on request</p>
       <p class="note" data-i18n="noteRounds">Two rounds of revisions are included. This is a preliminary estimate; the final price is confirmed after we discuss the project.</p>
       <div class="actions">
         <a class="btn btn--solid" id="tg" href="https://t.me/LevushkinaOlga" target="_blank" rel="noopener" data-i18n="sendTg">Discuss in Telegram</a>
@@ -190,30 +192,25 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     { id:'char',   price:5000,  def:0,  max:50,   en:['Original character design','per character'],  ru:['Создание своего персонажа','за персонажа'] },
     { id:'script', price:10000, def:0,  max:50,   en:['Script development','per episode'],             ru:['Разработка сценария','за серию'] },
     { id:'photo',  price:30000, def:0,  max:20,   en:['AI photoshoot (20 photos)','per package'],      ru:['Фотосессия (20 фото)','за пакет'] },
-    { id:'voice',  price:2500,  def:0,  max:50,   en:['Voice-over','per character'],                   ru:['Озвучка','за персонажа'] },
+    { id:'dub',    price:2500,  def:0,  max:50,   en:['Russian dubbing','per character'],              ru:['Дубляж на русский','за персонажа'] },
     { id:'music',  price:2500,  def:0,  max:50,   en:['Music (track + mixing)','per track'],           ru:['Музыка (трек + сведение)','за трек'] },
-    { id:'format', price:4000,  def:0,  max:10,   en:['Extra format / crop (9:16, 1:1, 4:5)','each'], ru:['Доп. формат / кроп (9:16, 1:1, 4:5)','за шт.'] },
-    { id:'rounds', price:4000,  def:0,  max:20,   en:['Extra round of revisions','per round · first 2 included'], ru:['Доп. раунд правок','за раунд · первые 2 включены'] },
-    { id:'consult',price:10000, def:0,  max:20,   en:['Consultation (2 hours)','per session'],         ru:['Консультация (2 часа)','за сессию'] }
+    { id:'rounds', price:5000,  def:0,  max:20,   en:['Extra round of revisions','per round · first round is free'], ru:['Доп. раунд правок','за раунд · первый раунд бесплатный'] }
   ];
-  var RUSH = 0.30;
-  // Timeline: 7 days + 3 days for every started minute of video; rush makes it ~40% shorter.
-  function timelineDays(sec, rush) {
-    if (sec <= 0) return 0;
-    var d = 7 + 3 * Math.ceil(sec / 60);
-    return rush ? Math.max(3, Math.ceil(d * 0.6)) : d;
-  }
+  var ADULT = 0.30;   // 18+ scenes: +30% to the whole cost
+  var RUSH = 0.35;    // rush production: +35% to the whole cost
+  var DAYS = 10;      // standard timeline, from the day the contract is signed
 
   var T = {
     en: { back:'Back to site', kicker:'Project calculator', title:'ESTIMATE YOUR FILM',
       lead:'Choose what your project needs — the estimate updates instantly. Send it to me and we’ll discuss the details.',
       services:'Services', servicesHint:'Set the quantity — the total recalculates on the right.',
       colService:'Service', colQty:'Qty', colSum:'Amount',
-      c18:'Cinema 18+ (package)', c18sub:'Discussed separately — price on request',
-      terms:'Terms', rush:'Rush', rushSub:'+30% to the cost, faster production',
-      estimate:'ESTIMATE', timeline:'Timeline', subtotal:'Subtotal', rushFee:'Rush fee (+30%)', total:'Total',
-      prepay:'Prepayment 50%', rest:'On delivery', note18:'+ Cinema 18+ package: price on request',
-      noteRounds:'Two rounds of revisions are included. This is a preliminary estimate; the final price is confirmed after we discuss the project.',
+      c18:'18+ scenes', c18sub:'If the video includes 18+ scenes: +30% to the total cost',
+      terms:'Timing', rush:'Rush production', rushSub:'+35% to the total cost, faster turnaround',
+      estimate:'ESTIMATE', timeline:'Timeline', subtotal:'Subtotal', adultFee:'18+ scenes (+30%)', rushFee:'Rush production (+35%)', total:'Total',
+      prepay:'Prepayment 50%', rest:'On delivery',
+      daysStd:'10 days from contract signing', daysRush:'under 10 days — by agreement',
+      noteRounds:'The first round of revisions is free. This is a preliminary estimate; the final price is confirmed after we discuss the project.',
       sendTg:'Discuss in Telegram', sendMail:'Send by email', copy:'Copy estimate', reset:'Reset',
       copied:'Copied — paste it into a message', copyFail:'Could not copy — please select the text manually',
       days:function(n){return n + (n === 1 ? ' day' : ' days');}, dec:'Decrease', inc:'Increase',
@@ -222,11 +219,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       lead:'Выберите, что нужно вашему проекту, — смета обновится сразу. Отправьте её мне, и обсудим детали.',
       services:'Услуги', servicesHint:'Укажите количество — стоимость пересчитается справа.',
       colService:'Услуга', colQty:'Кол-во', colSum:'Сумма',
-      c18:'Cinema 18+ (пакет)', c18sub:'Обсуждается отдельно — цена по запросу',
-      terms:'Условия', rush:'Срочность', rushSub:'+30% к стоимости, ускоренное производство',
-      estimate:'СМЕТА', timeline:'Срок изготовления', subtotal:'Подытог', rushFee:'Наценка за срочность (+30%)', total:'Итого',
-      prepay:'Предоплата 50%', rest:'Остаток при сдаче', note18:'+ пакет Cinema 18+: цена по запросу',
-      noteRounds:'Два раунда правок включены. Это предварительная смета; итоговая цена согласуется после обсуждения проекта.',
+      c18:'Сцены 18+', c18sub:'Если в видео планируются сцены 18+: +30% ко всей стоимости',
+      terms:'Сроки', rush:'Ускоренное производство', rushSub:'+35% ко всей стоимости, сдача быстрее стандартного срока',
+      estimate:'СМЕТА', timeline:'Срок изготовления', subtotal:'Подытог', adultFee:'Сцены 18+ (+30%)', rushFee:'Ускоренное производство (+35%)', total:'Итого',
+      prepay:'Предоплата 50%', rest:'Остаток при сдаче',
+      daysStd:'10 дней с момента подписания договора', daysRush:'меньше 10 дней — по договорённости',
+      noteRounds:'Первый раунд правок бесплатный. Это предварительная смета; итоговая цена согласуется после обсуждения проекта.',
       sendTg:'Обсудить в Telegram', sendMail:'Отправить на почту', copy:'Скопировать смету', reset:'Сбросить',
       copied:'Скопировано — вставьте в сообщение', copyFail:'Не удалось скопировать — выделите текст вручную',
       days:function(n){var m10=n%10,m100=n%100;var w=(m10===1&&m100!==11)?'день':(m10>=2&&m10<=4&&(m100<12||m100>14))?'дня':'дней';return n+' '+w;},
@@ -296,31 +294,34 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       row._sum.textContent = rub(sum);
       row._sum.classList.toggle('zero', sum === 0);
     });
+    // both surcharges are counted on the subtotal and added together
+    var adultFee = c18.checked ? subtotal * ADULT : 0;
     var fee = rush.checked ? subtotal * RUSH : 0;
-    var total = subtotal + fee;
-    var d = timelineDays(qty.sec, rush.checked);
-    document.getElementById('days').textContent = d ? T[lang].days(d) : '—';
+    var total = Math.round(subtotal + adultFee + fee);
+    var d = rush.checked ? T[lang].daysRush : T[lang].daysStd;
+    document.getElementById('days').textContent = d;
     document.getElementById('subtotal').textContent = rub(subtotal);
+    document.getElementById('adultFee').textContent = rub(adultFee);
     document.getElementById('rushFee').textContent = rub(fee);
     document.getElementById('total').textContent = rub(total);
     document.getElementById('prepay').textContent = rub(Math.ceil(total / 2));
     document.getElementById('rest').textContent = rub(total - Math.ceil(total / 2));
-    document.getElementById('note18').classList.toggle('show', c18.checked);
-    var text = summary(subtotal, fee, total, d);
+    var text = summary(subtotal, adultFee, fee, total, d);
     document.getElementById('mail').href = 'mailto:ollya.levushkina@gmail.com?subject=' +
       encodeURIComponent(T[lang].mailSubject) + '&body=' + encodeURIComponent(T[lang].mailHi + '\n\n' + text);
     return text;
   }
 
-  function summary(subtotal, fee, total, d) {
+  function summary(subtotal, adultFee, fee, total, d) {
     var t = T[lang], out = [];
     SERVICES.forEach(function (s) {
       if (qty[s.id] > 0) out.push('• ' + s[lang][0] + ': ' + qty[s.id] + ' × ' + rub(s.price) + ' = ' + rub(s.price * qty[s.id]));
     });
-    if (c18.checked) out.push('• ' + t.c18 + ' — ' + t.c18sub.toLowerCase());
-    if (rush.checked) out.push('• ' + t.rush + ' (+30%): ' + rub(fee));
+    out.push(t.subtotal + ': ' + rub(subtotal));
+    if (c18.checked) out.push('• ' + t.adultFee + ': ' + rub(adultFee));
+    if (rush.checked) out.push('• ' + t.rushFee + ': ' + rub(fee));
     out.push('');
-    if (d) out.push(t.timeline + ': ' + t.days(d));
+    out.push(t.timeline + ': ' + d);
     out.push(t.total + ': ' + rub(total));
     out.push(t.prepay + ': ' + rub(Math.ceil(total / 2)) + ' · ' + t.rest + ': ' + rub(total - Math.ceil(total / 2)));
     return out.join('\n');
