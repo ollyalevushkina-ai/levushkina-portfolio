@@ -256,7 +256,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
         <div><small data-i18n="prepay">Prepayment 50%</small><b id="prepay">—</b></div>
         <div><small data-i18n="rest">On delivery</small><b id="rest">—</b></div>
       </div>
-      <p class="note" data-i18n="noteRounds">The first round of revisions is free. This is a preliminary estimate; the final price is confirmed after we discuss the project.</p>
+      <p class="note" data-i18n="noteRounds">The first 2 rounds of revisions are free. This is a preliminary estimate; the final price is confirmed after we discuss the project.</p>
       <div class="actions">
         <a class="btn btn--solid" id="tg" href="https://t.me/LevushkinaOlga" target="_blank" rel="noopener" data-i18n="sendTg">Discuss in Telegram</a>
         <a class="btn" id="mail" href="mailto:ollya.levushkina@gmail.com" data-i18n="sendMail">Send by email</a>
@@ -300,7 +300,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     { id:'location', rub:1000, usd:12, def:0, max:50, group:'visual', en:['Location','per location'], ru:['Локация','за локацию'] },
     { id:'photo',  group:'other', rub:30000, usd:360, def:0,  max:20,  en:['AI photoshoot (20 photos)','per package'],      ru:['Фотосессия (20 фото)','за пакет'] },
     { id:'music',  rub:2500,  usd:30,  def:0,  max:50,  en:['Music (track + mixing)','per track'],           ru:['Музыка (трек + сведение)','за трек'] },
-    { id:'rounds', rub:5000,  usd:60,  def:0,  max:20,  en:['Extra round of revisions','per round · first round is free'], ru:['Доп. раунд правок','за раунд · первый раунд бесплатный'] }
+    { id:'rounds', rub:5000,  usd:60,  def:0,  max:20,  en:['Extra round of revisions','per round · first 2 rounds are free'], ru:['Доп. раунд правок','за раунд · первые 2 раунда бесплатно'] }
   ];
   var ADULT = 0.30;   // 18+ scenes: +30% to the whole cost
   var RUSH = 0.35;    // rush production: +35% to the whole cost
@@ -351,7 +351,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       estimate:'ESTIMATE', timeline:'Timeline', subtotal:'Subtotal', adultFee:'18+ scenes (+30%)', rushFee:'Rush production (+35%)', total:'Total',
       prepay:'Prepayment 50%', rest:'On delivery',
       daysStd:'10 days from contract signing', daysRush:'under 10 days — by agreement',
-      noteRounds:'The first round of revisions is free. This is a preliminary estimate; the final price is confirmed after we discuss the project.',
+      noteRounds:'The first 2 rounds of revisions are free. This is a preliminary estimate; the final price is confirmed after we discuss the project.',
       sendTg:'Discuss in Telegram', sendMail:'Send by email', pdf:'Download PDF', copy:'Copy estimate', reset:'Reset',
       copied:'Copied — paste it into a message', copyFail:'Could not copy — please select the text manually',
       dec:'Decrease', inc:'Increase', scrTitle:'Script', visualTitle:'Visual development', otherTitle:'Other services', scrNone:'Not selected · tap an option to add a script', lengthAria:'Video length in seconds',
@@ -372,7 +372,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       estimate:'СМЕТА', timeline:'Срок изготовления', subtotal:'Подытог', adultFee:'Сцены 18+ (+30%)', rushFee:'Ускоренное производство (+35%)', total:'Итого',
       prepay:'Предоплата 50%', rest:'Остаток при сдаче',
       daysStd:'10 дней с момента подписания договора', daysRush:'меньше 10 дней — по договорённости',
-      noteRounds:'Первый раунд правок бесплатный. Это предварительная смета; итоговая цена согласуется после обсуждения проекта.',
+      noteRounds:'Первые 2 раунда правок бесплатно, дальше — платно. Это предварительная смета; итоговая цена согласуется после обсуждения проекта.',
       sendTg:'Обсудить в Telegram', sendMail:'Отправить на почту', pdf:'Скачать PDF', copy:'Скопировать смету', reset:'Сбросить',
       copied:'Скопировано — вставьте в сообщение', copyFail:'Не удалось скопировать — выделите текст вручную',
       dec:'Меньше', inc:'Больше', scrTitle:'Сценарий', visualTitle:'Разработка визуала', otherTitle:'Другие услуги', scrNone:'Не выбран · нажмите на вариант, чтобы добавить', lengthAria:'Длительность видео в секундах',
