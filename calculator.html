@@ -108,7 +108,9 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
 .row--choice{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name sum" "opts opts";row-gap:14px}
 .row--choice .row__info{grid-area:name}.row--choice .row__sum{grid-area:sum}
-.opts{grid-area:opts;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts{grid-area:opts;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:900px){.opts{grid-template-columns:minmax(0,1fr)}}
+.rows-group{font-family:var(--label);font-weight:700;font-size:18px;letter-spacing:.06em;text-transform:uppercase;padding:28px 0 4px;border-bottom:1px solid var(--line)}
 @media (max-width:620px){.opts{grid-template-columns:minmax(0,1fr)}}
 .opt{font:inherit;color:var(--white);background:transparent;border:1px solid rgba(255,255,255,.45);border-radius:14px;padding:12px 14px;text-align:left;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .opt:hover{border-color:var(--white)}
@@ -300,10 +302,12 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   var SERVICES = [
     { id:'sec',    rub:250,   usd:3,   def:60, min:5, max:600, slider:true, en:['Video length','per second'],  ru:['Длительность видео','за секунду'] },
     { id:'char',   rub:5000,  usd:60,  def:0,  max:50,  en:['Character design','per character'],  ru:['Создание персонажа','за персонажа'] },
-    { id:'adapt',  rub:10000, usd:120, stepRub:2500, stepUsd:30, def:0, max:50, en:['Script adaptation','based on an existing story'], ru:['Адаптация сценария','по готовому произведению'] },
+    { id:'adapt',  rub:10000, usd:120, stepRub:2500, stepUsd:30, def:0, max:50, en:['Script adaptation','first work on the story, reading it included'], ru:['Адаптация сценария','первая работа по произведению, включая его прочтение'] },
+    { id:'adapt2', rub:5000,  usd:60,  stepRub:2500, stepUsd:30, def:0, max:50, en:['Repeat adaptation','the story is already read, e.g. the next episode'], ru:['Повторная адаптация','произведение уже прочитано, например следующая серия'] },
     { id:'script', rub:15000, usd:180, stepRub:5000, stepUsd:60, def:0, max:50, en:['Original script','written from scratch'], ru:['Оригинальный сценарий','с нуля'] },
-    { id:'photo',  rub:30000, usd:360, def:0,  max:20,  en:['AI photoshoot (20 photos)','per package'],      ru:['Фотосессия (20 фото)','за пакет'] },
-    { id:'dub',    rub:2500,  usd:30,  def:0,  max:50,  ruOnly:true, en:['Russian dubbing','per character'], ru:['Дубляж на русский','за персонажа'] },
+    { id:'costume', rub:1000, usd:12, def:0, max:50, group:'visual', en:['Costume','character look · per costume'], ru:['Костюм','образ персонажа · за костюм'] },
+    { id:'location', rub:1000, usd:12, def:0, max:50, group:'visual', en:['Location','per location'], ru:['Локация','за локацию'] },
+    { id:'photo',  group:'other', rub:30000, usd:360, def:0,  max:20,  en:['AI photoshoot (20 photos)','per package'],      ru:['Фотосессия (20 фото)','за пакет'] },
     { id:'music',  rub:2500,  usd:30,  def:0,  max:50,  en:['Music (track + mixing)','per track'],           ru:['Музыка (трек + сведение)','за трек'] },
     { id:'rounds', rub:5000,  usd:60,  def:0,  max:20,  en:['Extra round of revisions','per round · first round is free'], ru:['Доп. раунд правок','за раунд · первый раунд бесплатный'] }
   ];
@@ -359,7 +363,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       noteRounds:'The first round of revisions is free. This is a preliminary estimate; the final price is confirmed after we discuss the project.',
       sendTg:'Discuss in Telegram', sendMail:'Send by email', pdf:'Download PDF', copy:'Copy estimate', reset:'Reset',
       copied:'Copied — paste it into a message', copyFail:'Could not copy — please select the text manually',
-      dec:'Decrease', inc:'Increase', scrTitle:'Script', scrNone:'Not selected · tap an option to add a script', lengthAria:'Video length in seconds',
+      dec:'Decrease', inc:'Increase', scrTitle:'Script', visualTitle:'Visual development', otherTitle:'Other services', scrNone:'Not selected · tap an option to add a script', lengthAria:'Video length in seconds',
       mailSubject:'Project estimate', mailHi:'Hi Olya! Here is my project estimate:',
       stagesTitle:'HOW WE WORK', st1:'Contract', st1s:'Signing the contract and prepayment', st2:'Characters & locations', st2s:'Look of the heroes and the world',
       st3:'Generation', st3s:'Scenes and shots made with AI', st4:'Editing, sound & titles', st4s:'Edit, music, voice and titles if needed',
@@ -380,7 +384,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
       noteRounds:'Первый раунд правок бесплатный. Это предварительная смета; итоговая цена согласуется после обсуждения проекта.',
       sendTg:'Обсудить в Telegram', sendMail:'Отправить на почту', pdf:'Скачать PDF', copy:'Скопировать смету', reset:'Сбросить',
       copied:'Скопировано — вставьте в сообщение', copyFail:'Не удалось скопировать — выделите текст вручную',
-      dec:'Меньше', inc:'Больше', scrTitle:'Сценарий', scrNone:'Не выбран · нажмите на вариант, чтобы добавить', lengthAria:'Длительность видео в секундах',
+      dec:'Меньше', inc:'Больше', scrTitle:'Сценарий', visualTitle:'Разработка визуала', otherTitle:'Другие услуги', scrNone:'Не выбран · нажмите на вариант, чтобы добавить', lengthAria:'Длительность видео в секундах',
       mailSubject:'Смета проекта', mailHi:'Здравствуйте, Оля! Вот смета моего проекта:',
       stagesTitle:'КАК ИДЁТ РАБОТА', st1:'Договор', st1s:'Подписание договора и предоплата', st2:'Персонажи и локации', st2s:'Внешность героев и мир, где они живут',
       st3:'Генерация', st3s:'Сцены и кадры с AI', st4:'Монтаж, звук и титры', st4s:'Сборка, музыка, голос и титры, если нужны',
@@ -460,8 +464,13 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   // ---------- service rows ----------
   function buildRows() {
     rows.innerHTML = '';
+    var lastGroup = null;
     visible().forEach(function (s) {
-      if (s.id === 'script') return;           // shown inside the combined script choice
+      if (s.id === 'script' || s.id === 'adapt2') return;   // shown inside the combined script choice
+      if (s.group && s.group !== lastGroup) {   // section heading when a new group starts
+        lastGroup = s.group;
+        var g = document.createElement('div'); g.className = 'rows-group'; g.textContent = T[lang][s.group + 'Title']; rows.appendChild(g);
+      }
       if (s.id === 'adapt') { rows.appendChild(buildScriptRow()); return; }
       var row = document.createElement('div');
       var t = s[lang];
@@ -508,7 +517,8 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     });
   }
   // One choice for the script: client's own (free) / adaptation / original.
-  function scrChoice() { return qty.script ? 'script' : (qty.adapt ? 'adapt' : 'none'); }
+  var SCR = ['adapt', 'adapt2', 'script'];
+  function scrChoice() { for (var i = 0; i < SCR.length; i++) if (qty[SCR[i]]) return SCR[i]; return 'none'; }
   function stepNote(s) {
     var step = money(lang === 'en' ? s.stepUsd : s.stepRub), base = money(lang === 'en' ? s.usd : s.rub);
     return lang === 'en' ? 'up to 1 min ' + base + ', +' + step + ' per started 30 sec' : 'до 1 мин ' + base + ', +' + step + ' за каждые начатые 30 сек';
@@ -519,14 +529,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     row.innerHTML = '<div class="row__info"><div class="row__name"></div><div class="row__price"></div></div><div class="row__sum"></div><div class="opts" role="group"></div>';
     row.querySelector('.row__name').textContent = T[lang].scrTitle;
     row.querySelector('.opts').setAttribute('aria-label', T[lang].scrTitle);
-    var opts = [['adapt'], ['script']];
+    var opts = SCR.map(function (id) { return [id]; });
     opts.forEach(function (o) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b._v = o[0];
       if (o[0] === 'none') { b.innerHTML = '<b></b><span></span>'; b.children[0].textContent = o[1]; b.children[1].textContent = o[2]; }
       else { var sv = byId(o[0]); b.innerHTML = '<b></b><span></span><span></span>'; b.children[0].textContent = sv[lang][0]; b.children[1].textContent = sv[lang][1]; b.children[2].textContent = stepNote(sv); }
       b.addEventListener('click', function () {
         var pick = scrChoice() === o[0] ? 'none' : o[0];   // clicking the chosen one again removes the script
-        qty.adapt = pick === 'adapt' ? 1 : 0; qty.script = pick === 'script' ? 1 : 0;
+        SCR.forEach(function (id) { qty[id] = pick === id ? 1 : 0; });
         activePack = null; markPacks(); calc();
       });
       row.querySelector('.opts').appendChild(b);
@@ -569,6 +579,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   }
   function calc() {
     Array.prototype.forEach.call(rows.children, function (row) {
+      if (!row._id) return;   // group heading
       if (row._id === 'scr') {
         var c = scrChoice(), cs = c === 'none' ? 0 : price(byId(c)) * qty[c];
         row._sum.textContent = money(cs); row._sum.classList.toggle('zero', cs === 0);
