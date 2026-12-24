@@ -221,15 +221,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
   <div class="layout">
     <div>
-      <a class="example" id="example" href="#" target="_blank" rel="noopener" hidden>
-        <span class="example__img"><img id="exImg" src="" alt=""></span>
-        <span class="example__text">
-          <span class="label example__label" data-i18n="exLabel">A similar work from my portfolio</span>
-          <span class="example__title" id="exTitle"></span>
-          <span class="example__meta" id="exMeta"></span>
-          <span class="example__cta"><span data-i18n="exCta">Watch</span> →</span>
-        </span>
-      </a>
 
       <section class="panel" aria-labelledby="services-title">
         <h2 id="services-title" data-i18n="services">Services</h2>
@@ -604,7 +595,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     var text = summary(r);
     document.getElementById('mail').href = 'mailto:ollya.levushkina@gmail.com?subject=' +
       encodeURIComponent(T[lang].mailSubject) + '&body=' + encodeURIComponent(T[lang].mailHi + '\n\n' + text);
-    showExample();
     return text;
   }
   function packName() {
