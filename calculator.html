@@ -221,6 +221,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 
   <div class="layout">
     <div>
+      <a class="example" id="example" href="#" target="_blank" rel="noopener" hidden>
+        <span class="example__img"><img id="exImg" src="" alt=""></span>
+        <span class="example__text">
+          <span class="label example__label" data-i18n="exLabel">A similar work from my portfolio</span>
+          <span class="example__title" id="exTitle"></span>
+          <span class="example__meta" id="exMeta"></span>
+          <span class="example__cta"><span data-i18n="exCta">Watch</span> →</span>
+        </span>
+      </a>
 
       <section class="panel" aria-labelledby="services-title">
         <h2 id="services-title" data-i18n="services">Services</h2>
@@ -444,6 +453,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     var p = PACKS.filter(function (x) { return x.id === id; })[0];
     SERVICES.forEach(function (s) { qty[s.id] = p.q[s.id] || 0; });
     activePack = id;
+    exKey = PACKS.filter(function (p) { return p.id === id; })[0].ex;
     buildPacks(); buildRows(); calc();
   }
   function markPacks() {
@@ -544,11 +554,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   }
 
   // ---------- example work ----------
+  // The example follows the package that was clicked, and only that:
+  // changing the length or other rows afterwards never swaps it.
+  var exKey = null;
   function showExample() {
-    var key = null;
-    if (activePack) { key = PACKS.filter(function (p) { return p.id === activePack; })[0].ex; }
-    if (!key || !WORKS[key]) key = workForLength(qty.sec);
-    var w = WORKS[key], a = document.getElementById('example');
+    var w = exKey && WORKS[exKey], a = document.getElementById('example');
     if (!w) { a.hidden = true; return; }
     a.hidden = false;
     a.href = w.url;
@@ -595,6 +605,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
     var text = summary(r);
     document.getElementById('mail').href = 'mailto:ollya.levushkina@gmail.com?subject=' +
       encodeURIComponent(T[lang].mailSubject) + '&body=' + encodeURIComponent(T[lang].mailHi + '\n\n' + text);
+    showExample();
     return text;
   }
   function packName() {
@@ -692,7 +703,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
   document.getElementById('pdf').addEventListener('click', printEstimate);
   document.getElementById('reset').addEventListener('click', function () {
     SERVICES.forEach(function (s) { qty[s.id] = s.def; });
-    rush.checked = false; c18.checked = false; activePack = null;
+    rush.checked = false; c18.checked = false; activePack = null; exKey = null;
     buildPacks(); buildRows(); calc();
   });
 
